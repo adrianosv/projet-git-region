@@ -1,46 +1,268 @@
-header, p, h2, h3{
-    text-align: center;
-    color: white;
+/* ÎLE MAURICE — feuille de style commune à toutes les pages */
+:root {
+    --lagon: #087e8b;
+    --bleu-profond: #063b49;
+    --blanc: #ffffff;
+    --turquoise: #a8eee5;
+    --carte: rgba(4, 47, 57, 0.72);
+    --bord: rgba(255, 255, 255, 0.3);
 }
 
-img {
-    display: block;
-    margin: auto;
-    border: 1px black solid;
+* {
+    box-sizing: border-box;
 }
 
-.bod {
-    background-image: url(drapeau-ile-maurice-gros-plan.avif);
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0 22px 28px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--blanc);
+    background-color: var(--bleu-profond);
+    background-image:
+        linear-gradient(rgba(3, 35, 46, 0.58), rgba(3, 35, 46, 0.78)),
+        url("../drapeau-ile-maurice-gros-plan.avif");
+    background-position: center;
     background-size: cover;
     background-attachment: fixed;
 }
 
-.p1 {
-    top: 60%;
-    margin-top: 7vh
+header {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 16px 30px;
+    text-align: center;
 }
 
-a {
-    color:black;
-    text-decoration: none;
-    padding: 8px 12px;
-    background: rgba(255,255,255,0.12);
-    border-radius: 6px;
-}
-
-.s1 {
-    display: flex;
-    justify-content: space-between;
-}
-
-.s2 {
-    display: flex;
-    justify-content: space-evenly;
-    align-items: center;
+header h1 {
+    margin: 0;
+    color: var(--blanc);
+    font-size: clamp(2.4rem, 7vw, 5rem);
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
 }
 
 nav {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 13px;
+    align-items: center;
+    gap: 10px;
+    max-width: 1150px;
+    margin: 0 auto 42px;
+    padding: 0 8px;
+}
+
+nav a {
+    display: inline-block;
+    padding: 11px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--blanc);
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    backdrop-filter: blur(8px);
+    transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    transform: translateY(-2px);
+    background: var(--blanc);
+    color: var(--bleu-profond);
+    outline: none;
+}
+
+main {
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+main > h2 {
+    max-width: 850px;
+    margin: 0 auto 24px;
+    text-align: center;
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    line-height: 1.6;
+}
+
+main > hr {
+    max-width: 850px;
+    margin: 0 auto 28px;
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.s3 {
+    width: min(1050px, 100%);
+    margin: 0 auto;
+    padding: 30px clamp(20px, 5vw, 54px) 42px;
+    border: 1px solid var(--bord);
+    border-radius: 24px;
+    background: var(--carte);
+    box-shadow: 0 18px 55px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(10px);
+}
+
+.s3 h2,
+.s3 h3,
+.s3 p {
+    max-width: 850px;
+    margin-right: auto;
+    margin-left: auto;
+    color: var(--blanc);
+    text-align: center;
+}
+
+.s3 h2 {
+    margin-top: 28px;
+    margin-bottom: 18px;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.s3 h3 {
+    margin-top: 30px;
+    margin-bottom: 12px;
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    font-weight: 500;
+    line-height: 1.8;
+}
+
+.s3 p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.s3 hr {
+    max-width: 850px;
+    margin: 28px auto;
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.s1 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+.s2 {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+article {
+    max-width: 850px;
+    margin: 0 auto 32px;
+    padding: 24px clamp(16px, 3vw, 32px) 28px;
+    border: 1px solid var(--bord);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+article:last-child {
+    margin-bottom: 0;
+}
+
+article h3 {
+    margin: 0 0 16px;
+    text-align: center;
+    font-size: 1.25rem;
+}
+
+article p {
+    margin: 10px 0;
+    line-height: 1.7;
+}
+
+article img {
+    margin: 16px auto 20px;
+}
+
+a {
+    color: var(--turquoise);
+    text-decoration: underline;
+}
+
+a:hover,
+a:focus-visible {
+    color: var(--blanc);
+}
+
+strong {
+    color: var(--turquoise);
+}
+
+em {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    margin: 10px auto 28px;
+    border: 4px solid rgba(255, 255, 255, 0.88);
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+}
+
+.p1 {
+    position: static;
+    margin-top: 24px;
+}
+
+footer {
+    max-width: 1050px;
+    margin: 32px auto 0;
+    padding: 24px 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    color: rgba(255, 255, 255, 0.82);
+    text-align: center;
+}
+
+footer img {
+    max-width: 320px;
+    margin-bottom: 0;
+    border-width: 2px;
+}
+
+@media (max-width: 720px) {
+    body {
+        padding-right: 14px;
+        padding-left: 14px;
+        background-attachment: scroll;
+    }
+
+    header {
+        padding-top: 36px;
+    }
+
+    nav {
+        gap: 8px;
+        margin-bottom: 26px;
+    }
+
+    nav a {
+        padding: 9px 12px;
+        font-size: 0.86rem;
+    }
+
+    .s3 {
+        padding: 22px 18px 30px;
+        border-radius: 18px;
+    }
+
+    .s3 h3 {
+        line-height: 1.65;
+    }
 }
